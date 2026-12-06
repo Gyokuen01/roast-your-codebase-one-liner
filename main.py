@@ -10,6 +10,10 @@ to touch it. No setup, no second sentence, no filler.
 Gate (checked here before writing):
   - output is UTF-8 text of 1 to 180 characters
   - exactly one line, not only whitespace
+
+The output path defaults to /output/entry.txt and can be overridden
+with the ENTRY_OUTPUT environment variable (handy for local testing
+without touching the graded path).
 """
 
 import os
@@ -22,6 +26,7 @@ ROAST = (
 )
 
 MAX_CHARS = 180
+DEFAULT_OUTPUT = "/output/entry.txt"
 
 
 def main() -> int:
@@ -42,8 +47,8 @@ def main() -> int:
         print("gate failed: roast is too short", file=sys.stderr)
         return 1
 
-    out_path = "/output/entry.txt"
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    out_path = os.environ.get("ENTRY_OUTPUT", DEFAULT_OUTPUT)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 
